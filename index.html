@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-- { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
         body { font-family: 'Poppins', sans-serif; background-color: #d1b16c; min-height: 100vh; color: #1a1a1a; display: flex; align-items: center; justify-content: center; }
 
         .login-container { width: 100%; max-width: 1280px; display: flex; align-items: center; justify-content: space-between; gap: 3rem; min-height: 80vh; padding: 1.5rem; }
@@ -24,10 +24,93 @@
         .form-title { width: 100%; font-size: 0.95rem; color: #e2e8f0; margin-bottom: 1.25rem; }
         .login-form { width: 100%; }
         .input-group { margin-bottom: 1rem; }
-        .form-control { width: 100%; padding: 0.85rem 1.1rem; background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; color: #ffffff; font-size: 0.95rem; outline: none; }
+        .form-control { width: 100%; padding: 0.85rem 1.1rem; background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; color: #ffffff; font-size: 0.95rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .form-control:focus { border-color: rgba(255, 255, 255, 0.55); }
+        .form-control.input-error { border-color: #f87171; box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25); }
         .form-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 2.5rem; }
         .recover-link { color: #ffffff; text-decoration: none; font-size: 0.9rem; }
-        .btn-login { background-color: #4c4b92; color: #ffffff; border: none; padding: 0.65rem 1.8rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500; cursor: pointer; }
+        .btn-login { background-color: #4c4b92; color: #ffffff; border: none; padding: 0.65rem 1.8rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s ease; }
+        .btn-login:hover { background-color: #5d5ca8; }
+
+        /* Inline Institutional Error Banner */
+        .auth-alert {
+            display: none;
+            width: 100%;
+            align-items: flex-start;
+            gap: 0.65rem;
+            background: rgba(220, 38, 38, 0.18);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            border-left: 3px solid #ef4444;
+            border-radius: 7px;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 1.15rem;
+            color: #fee2e2;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            animation: alertFadeIn 0.2s ease-out;
+        }
+        .auth-alert.active {
+            display: flex;
+        }
+        .auth-alert svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: #f87171;
+        }
+        .auth-alert-title {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.82rem;
+            margin-bottom: 0.1rem;
+        }
+        @keyframes alertFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shakeCard {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .login-card.shake {
+            animation: shakeCard 0.25s ease-in-out;
+        }
+
+        /* Fullscreen Image Overlay for 007.png */
+        .secret-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .secret-overlay.active {
+            display: flex;
+        }
+        .secret-overlay img {
+            max-width: 95vw;
+            max-height: 92vh;
+            border-radius: 10px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+            object-fit: contain;
+        }
+        .secret-close {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+        }
 
         @media (max-width: 900px) {
             .hero-section { display: none; }
@@ -43,13 +126,25 @@
             <p class="hero-subtitle">Realize your fullest potential and<br>university's mission!</p>
         </div>
 
-        <div class="login-card">
+        <div class="login-card" id="loginCard">
             <div class="logo-container">
                 <img src="logo.png" alt="GCU Crest">
                 <div class="brand-name">GCU LAHORE</div>
             </div>
 
             <div class="form-title">Sign in to your account</div>
+
+            <div class="auth-alert" id="authAlert" role="alert">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                    <div class="auth-alert-title">Authentication Failed</div>
+                    <div>Invalid student credentials. Please verify your Roll Number and Password and try again.</div>
+                </div>
+            </div>
 
             <form class="login-form" id="loginForm">
                 <div class="input-group">
@@ -66,13 +161,58 @@
         </div>
     </div>
 
+    <div class="secret-overlay" id="secretOverlay">
+        <button type="button" class="secret-close" id="secretClose">&times;</button>
+        <img src="007.png" alt="007">
+    </div>
+
     <script>
+        const authAlert = document.getElementById('authAlert');
+        const loginCard = document.getElementById('loginCard');
+        const usernameInput = document.getElementById('usernameInput');
+        const passwordInput = document.getElementById('passwordInput');
+
+        function clearAuthError() {
+            authAlert.classList.remove('active');
+            usernameInput.classList.remove('input-error');
+            passwordInput.classList.remove('input-error');
+        }
+
+        function showAuthError() {
+            authAlert.classList.add('active');
+            usernameInput.classList.add('input-error');
+            passwordInput.classList.add('input-error');
+            loginCard.classList.remove('shake');
+            void loginCard.offsetWidth;
+            loginCard.classList.add('shake');
+        }
+
+        usernameInput.addEventListener('input', clearAuthError);
+        passwordInput.addEventListener('input', clearAuthError);
+
+        document.getElementById('secretClose').addEventListener('click', function() {
+            document.getElementById('secretOverlay').classList.remove('active');
+        });
+
+        document.getElementById('secretOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+
         document.getElementById('loginForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            clearAuthError();
             
             // Username = Roll Number, Password = Student Name
-            const rollNo = document.getElementById('usernameInput').value.trim();
-            const passwordName = document.getElementById('passwordInput').value.trim().toLowerCase();
+            const rollNo = usernameInput.value.trim();
+            const passwordName = passwordInput.value.trim().toLowerCase();
+
+            // Special trigger: username = gill & password = gill -> show 007.png
+            if (rollNo.toLowerCase() === 'gill' && passwordName === 'gill') {
+                document.getElementById('secretOverlay').classList.add('active');
+                return;
+            }
 
             let targetFile = "";
 
@@ -99,7 +239,7 @@
                 targetFile = 'gill.html';
             } 
             else {
-                alert('Ghalat Roll Number ya Name hai! Apni sahi credentials enter karein.');
+                showAuthError();
                 return;
             }
 
