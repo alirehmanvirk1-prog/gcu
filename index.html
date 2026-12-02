@@ -3,108 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GCU Lahore - Login</title>
-    
+    <title>GCU Lahore - LMS Student Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
-        body { font-family: 'Poppins', sans-serif; background-color: #d1b16c; min-height: 100vh; color: #1a1a1a; display: flex; align-items: center; justify-content: center; }
-
-        .login-container { width: 100%; max-width: 1280px; display: flex; align-items: center; justify-content: space-between; gap: 3rem; min-height: 80vh; padding: 1.5rem; }
-        .hero-section { flex: 1; max-width: 600px; padding-left: 2rem; }
-        .hero-title { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; line-height: 1.1; color: #4a0d0d; margin-bottom: 1.5rem; letter-spacing: -1px; }
-        .hero-subtitle { font-size: 1.25rem; color: #3b2c14; line-height: 1.5; }
-        .login-card { width: 440px; background: linear-gradient(180deg, #05014a 0%, #0c023d 55%, #47010a 100%); border-radius: 12px; padding: 3rem 2.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; color: #ffffff; margin: 0 auto; }
-        .logo-container { text-align: center; margin-bottom: 2.5rem; }
-        .logo-container img { width: 100px; height: auto; margin-bottom: 0.5rem; filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.4)); }
-        .brand-name { font-size: 1.1rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
-        .form-title { width: 100%; font-size: 0.95rem; color: #e2e8f0; margin-bottom: 1.25rem; }
-        .login-form { width: 100%; }
-        .input-group { margin-bottom: 1rem; }
-        .form-control { width: 100%; padding: 0.85rem 1.1rem; background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; color: #ffffff; font-size: 0.95rem; outline: none; }
-        .form-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 2.5rem; }
-        .recover-link { color: #ffffff; text-decoration: none; font-size: 0.9rem; }
-        .btn-login { background-color: #4c4b92; color: #ffffff; border: none; padding: 0.65rem 1.8rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500; cursor: pointer; }
-
-        @media (max-width: 900px) {
-            .hero-section { display: none; }
-            .login-card { width: 100%; max-width: 400px; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: #1a1a1a;
+        }
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #2b3a67, #4a1515);
+            color: #ffffff;
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+        }
+        .login-header img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+        }
+        .login-header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+        .login-header p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+            margin-top: 0.2rem;
+        }
+        .login-body {
+            padding: 1.5rem 1.25rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.35rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-family: 'Poppins', sans-serif;
+            color: #1e293b;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2b569a;
+            box-shadow: 0 0 0 2px rgba(43, 86, 154, 0.12);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background-color: #2b569a;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            margin-top: 0.25rem;
+        }
+        .btn-login:hover {
+            background-color: #1e3f73;
+        }
+        .error-msg {
+            display: none;
+            margin-top: 0.85rem;
+            padding: 0.6rem 0.75rem;
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-
-    <div class="login-container">
-        <div class="hero-section">
-            <h1 class="hero-title">"Educating people<br>for tomorrow"</h1>
-            <p class="hero-subtitle">Realize your fullest potential and<br>university's mission!</p>
+    <div class="login-card">
+        <div class="login-header">
+            <img src="logo.png" alt="GCU Lahore">
+            <h1>GCU L.M.S PORTAL</h1>
+            <p>Student Sign In</p>
         </div>
-
-        <div class="login-card">
-            <div class="logo-container">
-                <img src="logo.png" alt="GCU Crest">
-                <div class="brand-name">GCU LAHORE</div>
-            </div>
-
-            <div class="form-title">Sign in to your account</div>
-
-            <form class="login-form" id="loginForm">
-                <div class="input-group">
-                    <input type="text" id="usernameInput" class="form-control" placeholder="Username (Roll Number e.g. 0605-1-25)" required>
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Roll Number / Username</label>
+                    <input type="text" id="username" placeholder="e.g. 1986-1-25" required autocomplete="username">
                 </div>
-                <div class="input-group">
-                    <input type="password" id="passwordInput" class="form-control" placeholder="Password (Name e.g. hashir imran)" required>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password">
                 </div>
-                <div class="form-actions">
-                    <a href="#" class="recover-link">Recover Password</a>
-                    <button type="submit" class="btn-login">login</button>
-                </div>
+                <button type="submit" class="btn-login">Login</button>
+                <div class="error-msg" id="errorMsg">Invalid roll number or password.</div>
             </form>
         </div>
     </div>
 
     <script>
+        const STUDENT_ROUTES = {
+            "1986-1-25": {
+                password: "gill",
+                target: "gill.html",
+                name: "Hasnain Rehmat Gill",
+                avatar: "gill.png"
+            }
+        };
+
         document.getElementById('loginForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Username = Roll Number, Password = Student Name
-            const rollNo = document.getElementById('usernameInput').value.trim();
-            const passwordName = document.getElementById('passwordInput').value.trim().toLowerCase();
+            const userVal = document.getElementById('username').value.trim();
+            const passVal = document.getElementById('password').value;
+            const errorEl = document.getElementById('errorMsg');
 
-            let targetFile = "";
-
-            // Mapping Roll Numbers (Username) and Names (Password) to 6 separate dashboard files
-            if (rollNo === '0557-1-25' && passwordName === 'gohar') {
-                targetFile = 'gohar.html';
-            } 
-            else if (rollNo === '1902-1-25' && passwordName === 'abdulrehman') {
-                targetFile = 'abdulrehman.html';
-            } 
-            else if (rollNo === '4237-1-25' && passwordName === 'abdul ahad') {
-                targetFile = 'ahad.html';
-            } 
-            else if (rollNo === '1905-1-25' && passwordName === 'ali rehman') {
-                targetFile = 'ali.html';
-            } 
-            else if (rollNo === '0605-1-25' && passwordName === 'hashir imran') {
-                targetFile = 'hashir.html';
-            } 
-            else if (rollNo === '1912-1-25' && passwordName === 'bahawal imran') {
-                targetFile = 'bahawal.html';
-            } 
-            else {
-                alert('Ghalat Roll Number ya Name hai! Apni sahi credentials enter karein.');
-                return;
+            const student = STUDENT_ROUTES[userVal];
+            if (student && student.password === passVal) {
+                errorEl.style.display = 'none';
+                localStorage.setItem('gcu_logged_in', 'true');
+                localStorage.setItem('gcu_active_roll', userVal);
+                localStorage.setItem('gcu_active_student', student.name);
+                localStorage.setItem('gcu_active_avatar', student.avatar);
+                window.location.href = student.target;
+            } else {
+                errorEl.style.display = 'block';
             }
-
-            // Set login session flag
-            localStorage.setItem('gcu_logged_in', 'true');
-            
-            // Redirect to their specific dashboard file
-            window.location.href = targetFile;
         });
     </script>
 </body>
