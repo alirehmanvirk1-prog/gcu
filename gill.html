@@ -717,9 +717,9 @@
     <!-- =====================================================================
          ENGINE SPECIFICATION: PERIOD ACCURATE 212 (v2.12-PA)
          - Period-exact timestamp triggers per subject & weekday
-         - Deterministic ~80% historical baseline (17 Aug - 18 Nov 2026)
+         - Deterministic ~68% historical baseline (17 Aug - 18 Nov 2026)
          - Live persistent auto-attendance (19 Nov 2026 onwards)
-         - Strict 85.00% maximum attendance ceiling per subject
+         - Strict 70.00% maximum attendance ceiling per subject
          - 60-second real-time heartbeat sync
          ===================================================================== -->
     <script>
@@ -913,7 +913,7 @@
             const now = new Date();
             const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-            const storageKey = `gcu_pa212_${currentRoll}_${courseCode}`;
+            const storageKey = `gcu_pa212_cap70_${currentRoll}_${courseCode}`;
             let storedMap = {};
             try {
                 storedMap = JSON.parse(localStorage.getItem(storageKey)) || {};
@@ -952,12 +952,13 @@
                         let status = storedMap[dateKey];
 
                         if (!status) {
+                            const MAX_ATTENDANCE_PCT = 70.00;
+                            const projectedPct = ((runningPresents + 1) / (runningTotal + 1)) * 100;
                             if (cursor.getTime() < liveStartDate.getTime()) {
                                 const roll = seededRandom(charSum * 101 + dayIndex * 37);
-                                status = (roll < 0.80) ? "Present" : "Absent";
+                                status = (roll < 0.68 && projectedPct <= MAX_ATTENDANCE_PCT) ? "Present" : "Absent";
                             } else {
-                                const projectedPct = ((runningPresents + 1) / (runningTotal + 1)) * 100;
-                                status = (projectedPct <= 85.00) ? "Present" : "Absent";
+                                status = (projectedPct <= MAX_ATTENDANCE_PCT) ? "Present" : "Absent";
                             }
                             storedMap[dateKey] = status;
                         }
@@ -1004,7 +1005,9 @@
             }));
 
             const totalAbsents = runningTotal - runningPresents;
-            const percentage = runningTotal > 0 ? ((runningPresents / runningTotal) * 100).toFixed(2) + "%" : "0.00%";
+            const rawPct = runningTotal > 0 ? (runningPresents / runningTotal) * 100 : 0;
+            const clampedPct = Math.min(rawPct, 70.00);
+            const percentage = runningTotal > 0 ? clampedPct.toFixed(2) + "%" : "0.00%";
 
             renderAttendanceUI({
                 presents: runningPresents,
